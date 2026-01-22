@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: app-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: app.rules
+      rules:
+        - alert: AppPodDown
+          expr: kube_deployment_status_replicas_available{deployment="web"} < 1
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "web app is down"
+            description: "No running pods for web development"

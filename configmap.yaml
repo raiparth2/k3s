@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: dev
+data:
+  APP_ENV: "dev"
+  APP_NAME: "k3s-web-app"
+
